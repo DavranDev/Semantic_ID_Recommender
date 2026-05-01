@@ -1,0 +1,31 @@
+name: cross_attn_llama
+type: cross_attention
+
+backbone:
+  name: qwen2.5-7b
+  model_id: models/Qwen2.5-7B
+  hidden_dim: 3584
+
+# Freeze entire LLM in 4-bit, train cross-attention only
+freeze_backbone: true
+
+quantization:
+  enabled: true
+  bits: 4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
+
+cross_attention:
+  num_layers: 4
+  num_heads: 8
+  adapter_dim: 512    # internal working dim (NOT backbone dim — keeps adapter ~28M params)
+  dropout: 0.1
+  sid_embed_dim: 256
+
+training:
+  lr: 3e-4
+  epochs: 3
+  batch_size: 4
+  grad_accum: 32
+  bf16: true

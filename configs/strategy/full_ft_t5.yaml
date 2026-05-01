@@ -1,0 +1,22 @@
+name: full_ft_t5
+type: full_finetune
+
+backbone:
+  name: flan-t5-xl
+  model_id: models/flan-t5-xl
+  hidden_dim: 2048
+
+# All parameters trainable
+trainable: all
+
+training:
+  lr: 3e-4
+  epochs: 3
+  optimizer: adafactor
+  # Grace's 40 GB GPUs OOM with the previous per-device batch size.
+  # AdamW also exhausted memory when it allocated optimizer state, so this
+  # config uses Adafactor and keeps the per-device batch at the minimum.
+  batch_size: 1
+  grad_accum: 64
+  bf16: true
+  gradient_checkpointing: true

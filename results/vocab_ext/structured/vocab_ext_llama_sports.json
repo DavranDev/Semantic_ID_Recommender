@@ -1,0 +1,52 @@
+{
+  "experiment_name": "vocab_ext_llama_sports",
+  "checkpoint_group": "vocab_ext_llama",
+  "strategy": "vocab_extension",
+  "strategy_name": "vocab_ext_llama",
+  "backbone": "qwen2.5-7b",
+  "backbone_model_id": "models/Qwen2.5-7B",
+  "datasets": {
+    "sports": {
+      "status": "completed",
+      "hr_5": 0.000561955605507165,
+      "ndcg_5": 0.0004214667041303737,
+      "hr_10": 0.0008429334082607474,
+      "ndcg_10": 0.0005060494508749596,
+      "validation_metrics": {
+        "hr_5": 0.000561955605507165,
+        "ndcg_5": 0.0004214667041303737,
+        "hr_10": 0.0008429334082607474,
+        "ndcg_10": 0.0005060494508749596
+      },
+      "train_time_sec": 42407.98253849335,
+      "peak_vram_gb": 32.181250048,
+      "optimizer_steps": 1050,
+      "epochs_completed": 1,
+      "train_samples": 189543,
+      "val_samples": 35598,
+      "trainable_params": 1094474752,
+      "total_params": 4357452288,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_llama/sports/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_llama/sports/last"
+    }
+  },
+  "status": "completed",
+  "recommendation_eval": {},
+  "split_evaluations": {
+    "test": {
+      "sports": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_llama/sports/best",
+        "split": "test",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 3559,
+        "sample_ratio": 0.1,
+        "evaluated_at": "2026-04-29T04:25:16.788496+00:00",
+        "hr_5": 0.0008429334082607474,
+        "ndcg_5": 0.00043877671021209626,
+        "hr_10": 0.0016858668165214948,
+        "ndcg_10": 0.0006898569376415721
+      }
+    }
+  }
+}

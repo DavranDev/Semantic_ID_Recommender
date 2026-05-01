@@ -1,0 +1,77 @@
+{
+  "experiment_name": "vocab_ext_t5_beauty",
+  "checkpoint_group": "vocab_ext_t5",
+  "strategy": "vocab_extension",
+  "strategy_name": "vocab_ext_t5",
+  "backbone": "flan-t5-xl",
+  "backbone_model_id": "models/flan-t5-xl",
+  "datasets": {
+    "beauty": {
+      "status": "completed",
+      "hr_5": 0.0031305903398926656,
+      "ndcg_5": 0.002244088801791592,
+      "hr_10": 0.005366726296958855,
+      "ndcg_10": 0.0029772590729116267,
+      "validation_metrics": {
+        "hr_5": 0.0031305903398926656,
+        "ndcg_5": 0.002244088801791592,
+        "hr_10": 0.005366726296958855,
+        "ndcg_10": 0.0029772590729116267
+      },
+      "train_time_sec": 20816.440517233685,
+      "peak_vram_gb": 8.4869504,
+      "optimizer_steps": 3050,
+      "epochs_completed": 3,
+      "train_samples": 131413,
+      "val_samples": 22363,
+      "trainable_params": 67837952,
+      "total_params": 2785998848,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_t5/beauty/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_t5/beauty/last"
+    }
+  },
+  "status": "completed",
+  "recommendation_eval": {},
+  "split_evaluations": {
+    "test": {
+      "beauty": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_t5/beauty/best",
+        "split": "test",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 2236,
+        "sample_ratio": 0.1,
+        "evaluated_at": "2026-04-28T23:28:24.718897+00:00",
+        "hr_5": 0.0017889087656529517,
+        "ndcg_5": 0.0010054588208324364,
+        "hr_10": 0.004025044722719142,
+        "ndcg_10": 0.001718872434641134
+      }
+    }
+  },
+  "language_retention": {
+    "beauty": {
+      "perplexity": null,
+      "base_perplexity": 1.1698495055087264,
+      "base_perplexity_overflow": false,
+      "perplexity_delta_pct": null,
+      "mmlu_accuracy": 0.2548283549933252,
+      "base_mmlu_accuracy": 0.2548283549933252,
+      "mmlu_delta_pct": 0.0,
+      "perplexity_overflow": true,
+      "avg_nll": 3273.824913465716,
+      "num_tokens": 142718.0,
+      "num_samples": 1230.0,
+      "mmlu/mmlu_abstract_algebra": 0.3,
+      "mmlu/mmlu_anatomy": 0.27941176470588236,
+      "mmlu/mmlu_college_chemistry": 0.24,
+      "mmlu/mmlu_marketing": 0.27350427350427353,
+      "mmlu/mmlu_professional_law": 0.2151238591916558,
+      "mmlu/mmlu_world_religions": 0.22093023255813954,
+      "effective_rank": 23398.0,
+      "num_analyzed_matrices": 360.0,
+      "weight_analysis_path": "results/vocab_ext/weight_analysis/vocab_ext_t5_beauty_beauty.json",
+      "svd_plot_path": "results/vocab_ext/weight_analysis/vocab_ext_t5_beauty_beauty.pdf"
+    }
+  }
+}

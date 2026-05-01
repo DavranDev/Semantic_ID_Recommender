@@ -1,0 +1,28 @@
+name: vocab_ext_t5
+type: vocab_extension
+
+backbone:
+  name: flan-t5-xl
+  model_id: models/flan-t5-xl
+  hidden_dim: 2048
+
+# Freeze original params, train new embeddings + projection
+freeze_backbone: true
+num_sid_tokens: 1024  # 4 codebooks x 256 entries
+
+text_mixing:
+  # Disabled by default for Grace runs because the cluster environment is
+  # offline. Re-enable only after staging a local text corpus on disk.
+  enabled: false
+  ratio: 0.2          # 20% language batches, 80% rec batches
+  dataset: allenai/c4  # NOT WikiText-103 (used for eval)
+  subset: en
+  max_length: 512
+
+training:
+  lr: 1e-3          # Higher LR needed: only 1024 new SID rows are trainable
+  epochs: 5
+  batch_size: 8
+  grad_accum: 16
+  bf16: true
+  warmup_steps: 200

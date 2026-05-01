@@ -1,0 +1,89 @@
+{
+  "experiment_name": "cross_attn_t5_sports",
+  "checkpoint_group": "cross_attn_t5",
+  "strategy": "cross_attention",
+  "strategy_name": "cross_attn_t5",
+  "backbone": "flan-t5-xl",
+  "backbone_model_id": "models/flan-t5-xl",
+  "datasets": {
+    "sports": {
+      "status": "completed",
+      "hr_5": 0.023540648351030955,
+      "ndcg_5": 0.014622533445244746,
+      "hr_10": 0.0422495645822799,
+      "ndcg_10": 0.020611513313496133,
+      "validation_metrics": {
+        "hr_5": 0.023540648351030955,
+        "ndcg_5": 0.014622533445244746,
+        "hr_10": 0.0422495645822799,
+        "ndcg_10": 0.020611513313496133
+      },
+      "train_time_sec": 17984.137790881097,
+      "peak_vram_gb": 6.737419776,
+      "optimizer_steps": 2223,
+      "epochs_completed": 3,
+      "train_samples": 189543,
+      "val_samples": 35598,
+      "trainable_params": 18820864,
+      "total_params": 18820864,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_t5/sports/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_t5/sports/last"
+    }
+  },
+  "status": "completed",
+  "recommendation_eval": {
+    "sports": {
+      "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_t5/sports/best",
+      "split": "val",
+      "beam_size": 20,
+      "constrained": true,
+      "max_examples": 17799,
+      "sample_ratio": 0.5,
+      "evaluated_at": "2026-04-23T12:45:34.036616+00:00",
+      "hr_5": 0.023540648351030955,
+      "ndcg_5": 0.014622533445244746,
+      "hr_10": 0.0422495645822799,
+      "ndcg_10": 0.020611513313496133
+    }
+  },
+  "split_evaluations": {
+    "val": {
+      "sports": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_t5/sports/best",
+        "split": "val",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 17799,
+        "sample_ratio": 0.5,
+        "evaluated_at": "2026-04-23T12:45:34.036616+00:00",
+        "hr_5": 0.023540648351030955,
+        "ndcg_5": 0.014622533445244746,
+        "hr_10": 0.0422495645822799,
+        "ndcg_10": 0.020611513313496133
+      }
+    }
+  },
+  "language_retention": {
+    "sports": {
+      "perplexity": 1.1698666099217774,
+      "base_perplexity": 1.1698666099217774,
+      "perplexity_delta_pct": 0.0,
+      "mmlu_accuracy": 0.2548283549933252,
+      "base_mmlu_accuracy": 0.2548283549933252,
+      "mmlu_delta_pct": 0.0,
+      "avg_nll": 0.15688973369632334,
+      "num_tokens": 142718.0,
+      "num_samples": 1230.0,
+      "mmlu/mmlu_abstract_algebra": 0.3,
+      "mmlu/mmlu_anatomy": 0.27941176470588236,
+      "mmlu/mmlu_college_chemistry": 0.24,
+      "mmlu/mmlu_marketing": 0.27350427350427353,
+      "mmlu/mmlu_professional_law": 0.2151238591916558,
+      "mmlu/mmlu_world_religions": 0.22093023255813954,
+      "effective_rank": 23398.0,
+      "num_analyzed_matrices": 360.0,
+      "weight_analysis_path": "results/cross_attn/weight_analysis/cross_attn_t5_sports_sports.json",
+      "svd_plot_path": "results/cross_attn/weight_analysis/cross_attn_t5_sports_sports.pdf"
+    }
+  }
+}

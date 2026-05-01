@@ -1,0 +1,11 @@
+{
+  "experiment_name": "qlora_llama_sports",
+  "checkpoint_group": "qlora_llama_r64",
+  "strategy": "lora",
+  "strategy_name": "qlora_llama",
+  "backbone": "qwen2.5-7b",
+  "backbone_model_id": "models/Qwen2.5-7B",
+  "datasets": {},
+  "status": "running",
+  "lora_rank": 64
+}

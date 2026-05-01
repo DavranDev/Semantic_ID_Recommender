@@ -1,0 +1,12 @@
+name: beauty
+version: "2014"
+source: http://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews_Beauty_5.json.gz
+category: Beauty
+min_interactions: 5  # 5-core filtering (already applied in 2014 file)
+max_history_len: 10  # truncate to last N items
+split: leave_one_out
+
+# Expected stats after filtering (from TIGER paper, Table 1)
+expected:
+  num_users: 22363
+  num_items: 12101

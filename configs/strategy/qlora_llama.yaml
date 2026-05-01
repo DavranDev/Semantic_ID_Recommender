@@ -1,0 +1,31 @@
+name: qlora_llama
+type: lora
+
+backbone:
+  name: qwen2.5-7b
+  model_id: models/Qwen2.5-7B
+  hidden_dim: 3584
+
+quantization:
+  enabled: true
+  bits: 4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
+
+lora:
+  rank: 64          # override with strategy.lora.rank=16/128
+  alpha: 16         # QLoRA paper (Dettmers 2023): r=64, alpha=16
+  dropout: 0.1      # QLoRA paper
+  target_modules: [q_proj, v_proj, k_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+  task_type: CAUSAL_LM
+
+training:
+  lr: 2e-4              # QLoRA paper 7B default
+  epochs: 5
+  batch_size: 4         # conservative batch for a 7B-class model in 4-bit
+  grad_accum: 32        # effective batch size = 128
+  bf16: true
+  gradient_checkpointing: true
+  max_grad_norm: 0.3    # QLoRA paper

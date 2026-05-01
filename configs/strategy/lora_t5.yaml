@@ -1,0 +1,23 @@
+name: lora_t5
+type: lora
+
+backbone:
+  name: flan-t5-xl
+  model_id: models/flan-t5-xl
+  hidden_dim: 2048
+
+lora:
+  rank: 64          # override with strategy.lora.rank=16/128
+  alpha: 128        # alpha = 2r (LoRA Without Regret 2025)
+  dropout: 0.05
+  # Attention + T5 gated-FFN: MLP adapters are the #1 fix per LoRA Without Regret.
+  target_modules: ["q", "k", "v", "o", "wi_0", "wi_1", "wo"]
+  bias: none
+  task_type: SEQ_2_SEQ_LM
+
+training:
+  lr: 3e-4          # T5 papers (TIGER, P5) use 3e-4 for LoRA fine-tuning
+  epochs: 5
+  batch_size: 8
+  grad_accum: 16
+  bf16: true

@@ -1,0 +1,52 @@
+defaults:
+  - data: beauty
+  - rqvae: default
+  - strategy: lora_t5
+  - eval: rec_metrics
+  - _self_
+
+# Project-level settings
+project:
+  name: sid-forgetting-recsys26
+  seed: 42
+  output_dir: outputs/${strategy.name}_${backbone.name}_${data.name}
+  checkpoint_dir: ${project.output_dir}/checkpoints
+
+# Backbone selection
+backbone:
+  name: flan-t5-xl
+  model_id: models/flan-t5-xl
+  hidden_dim: 2048  # T5-XL hidden size
+  max_seq_len: 512
+
+# Training defaults (shared across strategies)
+training:
+  epochs: 3
+  lr: 3e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  lr_scheduler: cosine
+  batch_size: 8
+  grad_accum: 16  # effective batch size = 128
+  bf16: true
+  gradient_checkpointing: false
+  max_grad_norm: 1.0
+  distributed_timeout_minutes: 180
+  early_stopping:
+    enabled: true
+    patience: 2
+    metric: val_ndcg_10
+    mode: max
+  eval_every_steps: 500
+  eval_first_step: null
+  log_every_steps: 10
+
+# Beam search for SID generation
+generation:
+  beam_size: 20
+  max_new_tokens: 4  # 4 codebook tokens
+
+# Hydra settings
+hydra:
+  run:
+    dir: .

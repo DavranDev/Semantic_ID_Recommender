@@ -1,0 +1,130 @@
+{
+  "pipeline_stage": "rqvae",
+  "script": "03_train_rqvae.py",
+  "date": "2026-04-19",
+  "datasets": {
+    "beauty": {
+      "status": "completed",
+      "slurm_job_id": "18387045",
+      "num_items": 12101,
+      "input_embedding_dim": 64,
+      "total_params": 70880,
+      "trainable_params": 70880,
+      "trainable_pct": 100.0,
+      "iterations_run": 100000,
+      "final_train_metrics": {
+        "loss": 0.003242,
+        "recon_loss": 0.001116,
+        "vq_loss": 0.002126,
+        "commit_loss": 0.000425
+      },
+      "final_val_metrics": {
+        "val_recon_loss": 0.001188230449578872,
+        "sid_uniqueness": 0.9942979919014957,
+        "sid_collisions": 69,
+        "avg_utilization": 0.84375,
+        "utilization_0": 0.71484375,
+        "utilization_1": 0.84375,
+        "utilization_2": 0.890625,
+        "utilization_3": 0.92578125
+      },
+      "validation_history": [
+        {"step": 10000, "val_recon": 0.001199, "uniqueness": 0.9947, "collisions": 64, "avg_util": 0.8242},
+        {"step": 20000, "val_recon": 0.001209, "uniqueness": 0.9948, "collisions": 63, "avg_util": 0.8311},
+        {"step": 30000, "val_recon": 0.001168, "uniqueness": 0.9945, "collisions": 67, "avg_util": 0.8389},
+        {"step": 40000, "val_recon": 0.001189, "uniqueness": 0.9951, "collisions": 59, "avg_util": 0.8379},
+        {"step": 50000, "val_recon": 0.001180, "uniqueness": 0.9955, "collisions": 54, "avg_util": 0.8291},
+        {"step": 60000, "val_recon": 0.001170, "uniqueness": 0.9948, "collisions": 63, "avg_util": 0.8379},
+        {"step": 70000, "val_recon": 0.001165, "uniqueness": 0.9946, "collisions": 65, "avg_util": 0.8340},
+        {"step": 80000, "val_recon": 0.001185, "uniqueness": 0.9952, "collisions": 58, "avg_util": 0.8330},
+        {"step": 90000, "val_recon": 0.001195, "uniqueness": 0.9950, "collisions": 61, "avg_util": 0.8359},
+        {"step": 100000, "val_recon": 0.001188, "uniqueness": 0.9943, "collisions": 69, "avg_util": 0.8438}
+      ],
+      "example_sids": {
+        "item_1": "<SID_0_120><SID_1_175><SID_2_207><SID_3_250>",
+        "item_2": "<SID_0_5><SID_1_220><SID_2_223><SID_3_53>",
+        "item_3": "<SID_0_171><SID_1_27><SID_2_154><SID_3_215>",
+        "item_6050": "<SID_0_101><SID_1_146><SID_2_53><SID_3_140>",
+        "item_12101": "<SID_0_70><SID_1_254><SID_2_148><SID_3_100>"
+      },
+      "quality_check": {
+        "uniqueness_threshold": 0.95,
+        "uniqueness_passed": true,
+        "avg_util_threshold": 0.50,
+        "avg_util_passed": true
+      },
+      "saved_model_path": "data/beauty/processed/rqvae_model.pt",
+      "saved_tokenizer_path": "data/beauty/processed/sid_tokenizer.pt"
+    },
+    "sports": {
+      "status": "completed",
+      "slurm_job_id": "18387046",
+      "num_items": 18357,
+      "input_embedding_dim": 64,
+      "total_params": 70880,
+      "trainable_params": 70880,
+      "trainable_pct": 100.0,
+      "iterations_run": 100000,
+      "final_train_metrics": {
+        "loss": 0.001786,
+        "recon_loss": 0.000800,
+        "vq_loss": 0.000986,
+        "commit_loss": 0.000197
+      },
+      "final_val_metrics": {
+        "val_recon_loss": 0.0008502751628964625,
+        "sid_uniqueness": 0.9947703873181892,
+        "sid_collisions": 96,
+        "avg_utilization": 0.78125,
+        "utilization_0": 0.54296875,
+        "utilization_1": 0.75390625,
+        "utilization_2": 0.89453125,
+        "utilization_3": 0.93359375
+      },
+      "validation_history": [
+        {"step": 10000, "val_recon": 0.000838, "uniqueness": 0.9952, "collisions": 89, "avg_util": 0.7930},
+        {"step": 20000, "val_recon": 0.000835, "uniqueness": 0.9950, "collisions": 92, "avg_util": 0.7744},
+        {"step": 30000, "val_recon": 0.000843, "uniqueness": 0.9950, "collisions": 91, "avg_util": 0.7666},
+        {"step": 40000, "val_recon": 0.000836, "uniqueness": 0.9952, "collisions": 89, "avg_util": 0.7773},
+        {"step": 50000, "val_recon": 0.000829, "uniqueness": 0.9950, "collisions": 91, "avg_util": 0.7686},
+        {"step": 60000, "val_recon": 0.000835, "uniqueness": 0.9953, "collisions": 87, "avg_util": 0.7686},
+        {"step": 70000, "val_recon": 0.000832, "uniqueness": 0.9953, "collisions": 87, "avg_util": 0.7607},
+        {"step": 80000, "val_recon": 0.000840, "uniqueness": 0.9945, "collisions": 101, "avg_util": 0.7627},
+        {"step": 90000, "val_recon": 0.000841, "uniqueness": 0.9951, "collisions": 90, "avg_util": 0.7617},
+        {"step": 100000, "val_recon": 0.000850, "uniqueness": 0.9948, "collisions": 96, "avg_util": 0.7813}
+      ],
+      "example_sids": {
+        "item_1": "<SID_0_22><SID_1_85><SID_2_224><SID_3_41>",
+        "item_2": "<SID_0_51><SID_1_210><SID_2_162><SID_3_32>",
+        "item_3": "<SID_0_23><SID_1_99><SID_2_125><SID_3_191>",
+        "item_9178": "<SID_0_29><SID_1_226><SID_2_223><SID_3_51>",
+        "item_18357": "<SID_0_193><SID_1_206><SID_2_167><SID_3_62>"
+      },
+      "quality_check": {
+        "uniqueness_threshold": 0.95,
+        "uniqueness_passed": true,
+        "avg_util_threshold": 0.50,
+        "avg_util_passed": true
+      },
+      "saved_model_path": "data/sports/processed/rqvae_model.pt",
+      "saved_tokenizer_path": "data/sports/processed/sid_tokenizer.pt"
+    }
+  },
+  "model_config": {
+    "input_dim": 64,
+    "encoder_dims": [128, 64, 32],
+    "decoder_dims": [64, 128, 64],
+    "num_codebooks": 4,
+    "codebook_size": 256,
+    "latent_dim": 32,
+    "iterations": 100000,
+    "batch_size": 640,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "commitment_weight": 0.25,
+    "kmeans_init": true,
+    "log_every": 1000,
+    "val_every": 10000,
+    "min_steps": 20000
+  }
+}

@@ -1,0 +1,23 @@
+name: lang_retention
+
+# Perplexity evaluation
+perplexity:
+  dataset: wikitext
+  subset: wikitext-103-v1
+  split: validation
+  stride: 512
+  max_length: 512
+
+# MMLU evaluation (via lm-evaluation-harness)
+mmlu:
+  subcategories:
+    - abstract_algebra
+    - anatomy
+    - college_chemistry
+    - marketing
+    - professional_law
+    - world_religions
+  num_fewshot: 5
+
+# For LoRA: merge adapter weights before eval
+merge_before_eval: true

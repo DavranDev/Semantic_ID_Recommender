@@ -1,0 +1,66 @@
+{
+  "experiment_name": "cross_attn_llama_beauty",
+  "checkpoint_group": "cross_attn_llama",
+  "strategy": "cross_attention",
+  "strategy_name": "cross_attn_llama",
+  "backbone": "qwen2.5-7b",
+  "backbone_model_id": "models/Qwen2.5-7B",
+  "datasets": {
+    "beauty": {
+      "status": "completed",
+      "hr_5": 0.021107235488775602,
+      "ndcg_5": 0.012824939641062728,
+      "hr_10": 0.03398622663446919,
+      "ndcg_10": 0.01693906143358812,
+      "validation_metrics": {
+        "hr_5": 0.021107235488775602,
+        "ndcg_5": 0.012824939641062728,
+        "hr_10": 0.03398622663446919,
+        "ndcg_10": 0.01693906143358812
+      },
+      "train_time_sec": 17329.80685129389,
+      "peak_vram_gb": 6.973287936,
+      "optimizer_steps": 1542,
+      "epochs_completed": 3,
+      "train_samples": 131413,
+      "val_samples": 22363,
+      "trainable_params": 19607296,
+      "total_params": 19607296,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_llama/beauty/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_llama/beauty/last"
+    }
+  },
+  "status": "completed",
+  "recommendation_eval": {
+    "beauty": {
+      "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_llama/beauty/best",
+      "split": "val",
+      "beam_size": 20,
+      "constrained": true,
+      "max_examples": 11181,
+      "sample_ratio": 0.5,
+      "evaluated_at": "2026-04-24T00:58:21.429442+00:00",
+      "hr_5": 0.022269922189428495,
+      "ndcg_5": 0.013726206674128086,
+      "hr_10": 0.03353903944191038,
+      "ndcg_10": 0.017345563117910513
+    }
+  },
+  "split_evaluations": {
+    "val": {
+      "beauty": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/cross_attn_llama/beauty/best",
+        "split": "val",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 11181,
+        "sample_ratio": 0.5,
+        "evaluated_at": "2026-04-24T00:58:21.429442+00:00",
+        "hr_5": 0.022269922189428495,
+        "ndcg_5": 0.013726206674128086,
+        "hr_10": 0.03353903944191038,
+        "ndcg_10": 0.017345563117910513
+      }
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "updated_at": "2026-04-29T21:35:25.735357+00:00",
+  "mode": "resume",
+  "jobs": {
+    "lora_t5_beauty_train": {
+      "name": "lora_t5_beauty_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/lora_t5_beauty.json",
+        "data=beauty",
+        "strategy=lora_t5",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2",
+        "training.early_stopping.min_steps=1000"
+      ],
+      "gpus": 1,
+      "deps": [],
+      "distributed": false,
+      "phase": "lora_qlora_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999268",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:19:34.451330+00:00"
+    },
+    "lora_t5_beauty_eval_rec": {
+      "name": "lora_t5_beauty_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/lora_t5_beauty.json",
+        "--datasets",
+        "beauty",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=lora_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "lora_t5_beauty_train"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999269",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:19:36.532189+00:00"
+    },
+    "lora_t5_beauty_eval_lang": {
+      "name": "lora_t5_beauty_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/lora_t5_beauty.json",
+        "--analysis-dir",
+        "results/lora_qlora/weight_analysis",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=lora_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "lora_t5_beauty_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999270",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:19:38.685457+00:00"
+    },
+    "lora_t5_sports_train": {
+      "name": "lora_t5_sports_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/lora_t5_sports.json",
+        "data=sports",
+        "strategy=lora_t5",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2",
+        "training.early_stopping.min_steps=1000"
+      ],
+      "gpus": 1,
+      "deps": [],
+      "distributed": false,
+      "phase": "lora_qlora_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999271",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:19:40.791309+00:00"
+    },
+    "lora_t5_sports_eval_rec": {
+      "name": "lora_t5_sports_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/lora_t5_sports.json",
+        "--datasets",
+        "sports",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=lora_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "lora_t5_sports_train"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999272",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:19:42.890946+00:00"
+    },
+    "lora_t5_sports_eval_lang": {
+      "name": "lora_t5_sports_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/lora_t5_sports.json",
+        "--analysis-dir",
+        "results/lora_qlora/weight_analysis",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=lora_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "lora_t5_sports_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000891",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:35:27.907970+00:00"
+    },
+    "qlora_llama_beauty_train": {
+      "name": "qlora_llama_beauty_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/qlora_llama_beauty.json",
+        "data=beauty",
+        "strategy=qlora_llama",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2",
+        "training.early_stopping.min_steps=1000"
+      ],
+      "gpus": 1,
+      "deps": [],
+      "distributed": false,
+      "phase": "lora_qlora_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000892",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:35:29.998500+00:00"
+    },
+    "qlora_llama_beauty_eval_rec": {
+      "name": "qlora_llama_beauty_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/qlora_llama_beauty.json",
+        "--datasets",
+        "beauty",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=qlora_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "qlora_llama_beauty_train"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000893",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:35:32.176310+00:00"
+    },
+    "qlora_llama_beauty_eval_lang": {
+      "name": "qlora_llama_beauty_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/qlora_llama_beauty.json",
+        "--analysis-dir",
+        "results/lora_qlora/weight_analysis",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=qlora_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "qlora_llama_beauty_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000894",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:35:34.452413+00:00"
+    },
+    "qlora_llama_sports_train": {
+      "name": "qlora_llama_sports_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/qlora_llama_sports.json",
+        "data=sports",
+        "strategy=qlora_llama",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2",
+        "training.early_stopping.min_steps=1000"
+      ],
+      "gpus": 1,
+      "deps": [],
+      "distributed": false,
+      "phase": "lora_qlora_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000895",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:35:36.528054+00:00"
+    },
+    "qlora_llama_sports_eval_rec": {
+      "name": "qlora_llama_sports_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/qlora_llama_sports.json",
+        "--datasets",
+        "sports",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=qlora_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "qlora_llama_sports_train"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000896",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:35:38.672023+00:00"
+    },
+    "qlora_llama_sports_eval_lang": {
+      "name": "qlora_llama_sports_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/lora_qlora/structured/qlora_llama_sports.json",
+        "--analysis-dir",
+        "results/lora_qlora/weight_analysis",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=qlora_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "qlora_llama_sports_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "lora_qlora_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000897",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:35:40.743172+00:00"
+    }
+  }
+}

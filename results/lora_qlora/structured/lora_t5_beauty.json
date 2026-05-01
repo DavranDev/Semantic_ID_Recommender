@@ -1,0 +1,76 @@
+{
+  "experiment_name": "lora_t5_beauty",
+  "checkpoint_group": "lora_t5_r64",
+  "strategy": "lora",
+  "strategy_name": "lora_t5",
+  "backbone": "flan-t5-xl",
+  "backbone_model_id": "models/flan-t5-xl",
+  "datasets": {
+    "beauty": {
+      "status": "completed",
+      "hr_5": 0.012522361359570662,
+      "ndcg_5": 0.008972903896664688,
+      "hr_10": 0.02101967799642218,
+      "ndcg_10": 0.011635080659755064,
+      "validation_metrics": {
+        "hr_5": 0.012522361359570662,
+        "ndcg_5": 0.008972903896664688,
+        "hr_10": 0.02101967799642218,
+        "ndcg_10": 0.011635080659755064
+      },
+      "train_time_sec": 52248.431958667,
+      "peak_vram_gb": 10.978461184,
+      "optimizer_steps": 3250,
+      "epochs_completed": 4,
+      "train_samples": 131413,
+      "val_samples": 22363,
+      "trainable_params": 277233664,
+      "total_params": 3063232512,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/lora_t5_r64/beauty/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/lora_t5_r64/beauty/last"
+    }
+  },
+  "status": "completed",
+  "lora_rank": 64,
+  "recommendation_eval": {},
+  "split_evaluations": {
+    "test": {
+      "beauty": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/lora_t5_r64/beauty/best",
+        "split": "test",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 2236,
+        "sample_ratio": 0.1,
+        "evaluated_at": "2026-04-29T00:57:55.988778+00:00",
+        "hr_5": 0.009838998211091235,
+        "ndcg_5": 0.006183037844403023,
+        "hr_10": 0.017889087656529516,
+        "ndcg_10": 0.008812806929588935
+      }
+    }
+  },
+  "language_retention": {
+    "beauty": {
+      "perplexity": 6.9410438024194e+233,
+      "base_perplexity": 1.1726287593594678,
+      "perplexity_delta_pct": 5.919216757237687e+235,
+      "mmlu_accuracy": 0.287512025012025,
+      "base_mmlu_accuracy": 0.287512025012025,
+      "mmlu_delta_pct": 0.0,
+      "avg_nll": 538.4397788346287,
+      "num_tokens": 25863.0,
+      "num_samples": 246.0,
+      "mmlu/mmlu_abstract_algebra": 0.4,
+      "mmlu/mmlu_anatomy": 0.35714285714285715,
+      "mmlu/mmlu_college_chemistry": 0.3,
+      "mmlu/mmlu_marketing": 0.20833333333333334,
+      "mmlu/mmlu_professional_law": 0.18181818181818182,
+      "mmlu/mmlu_world_religions": 0.2777777777777778,
+      "effective_rank": 102.0,
+      "num_analyzed_matrices": 360.0,
+      "weight_analysis_path": "results/lora_qlora/weight_analysis/lora_t5_beauty_beauty.json",
+      "svd_plot_path": "results/lora_qlora/weight_analysis/lora_t5_beauty_beauty.pdf"
+    }
+  }
+}

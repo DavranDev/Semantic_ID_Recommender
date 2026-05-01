@@ -1,0 +1,83 @@
+{
+  "pipeline_stage": "sasrec",
+  "script": "02_train_sasrec.py",
+  "date": "2026-04-19",
+  "datasets": {
+    "beauty": {
+      "status": "completed",
+      "slurm_job_id": "18386878",
+      "note": "retrain after job 18362667 failed (wandb network timeout)",
+      "num_users": 22363,
+      "num_items": 12101,
+      "train_samples": 153776,
+      "val_samples": 22363,
+      "test_samples": 22363,
+      "avg_seq_len": 6.9,
+      "sparsity": 0.999266,
+      "epochs_run": 135,
+      "max_epochs": 300,
+      "early_stopped": true,
+      "early_stop_patience": 20,
+      "best_val_recall_at_50": 0.22362831462683896,
+      "total_params": 877568,
+      "trainable_params": 828416,
+      "frozen_params": 49152,
+      "trainable_pct": 94.4,
+      "output_embedding_shape": [12101, 768],
+      "saved_model_path": "data/beauty/processed/sasrec_model.pt"
+    },
+    "sports": {
+      "status": "completed",
+      "slurm_job_id": "18386879",
+      "note": "retrain after job 18362668 failed (wandb network timeout)",
+      "num_users": 35598,
+      "num_items": 18357,
+      "train_samples": 225141,
+      "val_samples": 35598,
+      "test_samples": 35598,
+      "avg_seq_len": 6.3,
+      "sparsity": 0.999547,
+      "epochs_run": 93,
+      "max_epochs": 300,
+      "early_stopped": true,
+      "early_stop_patience": 20,
+      "best_val_recall_at_50": 0.1477892016405416,
+      "total_params": 1277952,
+      "trainable_params": 1228800,
+      "frozen_params": 49152,
+      "trainable_pct": 96.15,
+      "output_embedding_shape": [18357, 768],
+      "saved_model_path": "data/sports/processed/sasrec_model.pt"
+    }
+  },
+  "model_config": {
+    "hidden_dim": 64,
+    "export_dim": 64,
+    "num_layers": 2,
+    "num_heads": 1,
+    "dropout": 0.5,
+    "max_seq_len": 50,
+    "min_epochs": 50,
+    "validate_every_epochs": 1,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 5,
+    "loss": "softmax_ce",
+    "abort_recall_threshold": 0.02
+  },
+  "failed_jobs": [
+    {
+      "slurm_job_id": "18362667",
+      "dataset": "beauty",
+      "date": "2026-04-16",
+      "failure_reason": "wandb.init() timed out after 90s — sentry.io unreachable from compute node"
+    },
+    {
+      "slurm_job_id": "18362668",
+      "dataset": "sports",
+      "date": "2026-04-16",
+      "failure_reason": "wandb.init() timed out after 90s — sentry.io unreachable from compute node"
+    }
+  ]
+}

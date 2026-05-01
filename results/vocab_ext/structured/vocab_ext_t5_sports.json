@@ -1,0 +1,77 @@
+{
+  "experiment_name": "vocab_ext_t5_sports",
+  "checkpoint_group": "vocab_ext_t5",
+  "strategy": "vocab_extension",
+  "strategy_name": "vocab_ext_t5",
+  "backbone": "flan-t5-xl",
+  "backbone_model_id": "models/flan-t5-xl",
+  "datasets": {
+    "sports": {
+      "status": "completed",
+      "hr_5": 0.0030907558302894073,
+      "ndcg_5": 0.002110161683204339,
+      "hr_10": 0.005057600449564484,
+      "ndcg_10": 0.0027365914522985424,
+      "validation_metrics": {
+        "hr_5": 0.0030907558302894073,
+        "ndcg_5": 0.002110161683204339,
+        "hr_10": 0.005057600449564484,
+        "ndcg_10": 0.0027365914522985424
+      },
+      "train_time_sec": 20991.124579402618,
+      "peak_vram_gb": 8.4869504,
+      "optimizer_steps": 2550,
+      "epochs_completed": 2,
+      "train_samples": 189543,
+      "val_samples": 35598,
+      "trainable_params": 67837952,
+      "total_params": 2785998848,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_t5/sports/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_t5/sports/last"
+    }
+  },
+  "status": "completed",
+  "recommendation_eval": {},
+  "split_evaluations": {
+    "test": {
+      "sports": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_t5/sports/best",
+        "split": "test",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 3559,
+        "sample_ratio": 0.1,
+        "evaluated_at": "2026-04-29T00:22:13.144763+00:00",
+        "hr_5": 0.0002809778027535825,
+        "ndcg_5": 0.0002809778027535825,
+        "hr_10": 0.0014048890137679123,
+        "ndcg_10": 0.0006324411917524654
+      }
+    }
+  },
+  "language_retention": {
+    "sports": {
+      "perplexity": null,
+      "base_perplexity": 1.1698495055087264,
+      "base_perplexity_overflow": false,
+      "perplexity_delta_pct": null,
+      "mmlu_accuracy": 0.2548283549933252,
+      "base_mmlu_accuracy": 0.2548283549933252,
+      "mmlu_delta_pct": 0.0,
+      "perplexity_overflow": true,
+      "avg_nll": 3273.824913465716,
+      "num_tokens": 142718.0,
+      "num_samples": 1230.0,
+      "mmlu/mmlu_abstract_algebra": 0.3,
+      "mmlu/mmlu_anatomy": 0.27941176470588236,
+      "mmlu/mmlu_college_chemistry": 0.24,
+      "mmlu/mmlu_marketing": 0.27350427350427353,
+      "mmlu/mmlu_professional_law": 0.2151238591916558,
+      "mmlu/mmlu_world_religions": 0.22093023255813954,
+      "effective_rank": 23398.0,
+      "num_analyzed_matrices": 360.0,
+      "weight_analysis_path": "results/vocab_ext/weight_analysis/vocab_ext_t5_sports_sports.json",
+      "svd_plot_path": "results/vocab_ext/weight_analysis/vocab_ext_t5_sports_sports.pdf"
+    }
+  }
+}

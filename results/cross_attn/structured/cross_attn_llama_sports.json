@@ -1,0 +1,10 @@
+{
+  "experiment_name": "cross_attn_llama_sports",
+  "checkpoint_group": "cross_attn_llama",
+  "strategy": "cross_attention",
+  "strategy_name": "cross_attn_llama",
+  "backbone": "qwen2.5-7b",
+  "backbone_model_id": "models/Qwen2.5-7B",
+  "datasets": {},
+  "status": "running"
+}

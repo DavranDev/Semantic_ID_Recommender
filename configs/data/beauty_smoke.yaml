@@ -1,0 +1,12 @@
+name: beauty_smoke
+version: "2014"
+source: http://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews_Beauty_5.json.gz
+category: Beauty
+min_interactions: 5
+max_history_len: 10
+split: leave_one_out
+
+# Smoke subset derived from Beauty with a tiny user sample for fast local validation.
+expected:
+  num_users: 22
+  num_items: 150

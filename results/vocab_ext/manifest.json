@@ -1,0 +1,322 @@
+{
+  "updated_at": "2026-04-29T21:37:14.831864+00:00",
+  "mode": "resume",
+  "jobs": {
+    "vocab_ext_t5_beauty_train": {
+      "name": "vocab_ext_t5_beauty_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_t5_beauty.json",
+        "data=beauty",
+        "strategy=vocab_ext_t5",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2"
+      ],
+      "gpus": 2,
+      "deps": [],
+      "distributed": true,
+      "phase": "vocab_ext_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999295",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:21.604487+00:00"
+    },
+    "vocab_ext_t5_beauty_eval_rec": {
+      "name": "vocab_ext_t5_beauty_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_t5_beauty.json",
+        "--datasets",
+        "beauty",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=vocab_ext_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_t5_beauty_train"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999296",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:23.653591+00:00"
+    },
+    "vocab_ext_t5_beauty_eval_lang": {
+      "name": "vocab_ext_t5_beauty_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_t5_beauty.json",
+        "--analysis-dir",
+        "results/vocab_ext/weight_analysis",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=vocab_ext_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_t5_beauty_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000901",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:37:17.002800+00:00"
+    },
+    "vocab_ext_t5_sports_train": {
+      "name": "vocab_ext_t5_sports_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_t5_sports.json",
+        "data=sports",
+        "strategy=vocab_ext_t5",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2"
+      ],
+      "gpus": 2,
+      "deps": [],
+      "distributed": true,
+      "phase": "vocab_ext_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999298",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:30.913852+00:00"
+    },
+    "vocab_ext_t5_sports_eval_rec": {
+      "name": "vocab_ext_t5_sports_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_t5_sports.json",
+        "--datasets",
+        "sports",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=vocab_ext_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_t5_sports_train"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999299",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:32.960388+00:00"
+    },
+    "vocab_ext_t5_sports_eval_lang": {
+      "name": "vocab_ext_t5_sports_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_t5_sports.json",
+        "--analysis-dir",
+        "results/vocab_ext/weight_analysis",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=vocab_ext_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_t5_sports_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000902",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:37:19.108578+00:00"
+    },
+    "vocab_ext_llama_beauty_train": {
+      "name": "vocab_ext_llama_beauty_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_llama_beauty.json",
+        "data=beauty",
+        "strategy=vocab_ext_llama",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2"
+      ],
+      "gpus": 2,
+      "deps": [],
+      "distributed": true,
+      "phase": "vocab_ext_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999301",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:37.319768+00:00"
+    },
+    "vocab_ext_llama_beauty_eval_rec": {
+      "name": "vocab_ext_llama_beauty_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_llama_beauty.json",
+        "--datasets",
+        "beauty",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=vocab_ext_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_llama_beauty_train"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999302",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:40.080204+00:00"
+    },
+    "vocab_ext_llama_beauty_eval_lang": {
+      "name": "vocab_ext_llama_beauty_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_llama_beauty.json",
+        "--analysis-dir",
+        "results/vocab_ext/weight_analysis",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=vocab_ext_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_llama_beauty_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000903",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:37:21.267383+00:00"
+    },
+    "vocab_ext_llama_sports_train": {
+      "name": "vocab_ext_llama_sports_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_llama_sports.json",
+        "data=sports",
+        "strategy=vocab_ext_llama",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2"
+      ],
+      "gpus": 2,
+      "deps": [],
+      "distributed": true,
+      "phase": "vocab_ext_train",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999304",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:44.808908+00:00"
+    },
+    "vocab_ext_llama_sports_eval_rec": {
+      "name": "vocab_ext_llama_sports_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_llama_sports.json",
+        "--datasets",
+        "sports",
+        "--split",
+        "test",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=vocab_ext_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_llama_sports_train"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "2999306",
+      "status": "COMPLETED",
+      "submitted_at": "2026-04-27T20:36:46.909645+00:00"
+    },
+    "vocab_ext_llama_sports_eval_lang": {
+      "name": "vocab_ext_llama_sports_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/vocab_ext/structured/vocab_ext_llama_sports.json",
+        "--analysis-dir",
+        "results/vocab_ext/weight_analysis",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=vocab_ext_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "vocab_ext_llama_sports_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "vocab_ext_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "06:00:00",
+      "slurm_job_id": "3000904",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-29T21:37:23.359859+00:00"
+    }
+  }
+}

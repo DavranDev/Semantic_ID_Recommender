@@ -1,0 +1,289 @@
+{
+  "updated_at": "2026-04-22T20:33:55.261646+00:00",
+  "mode": "submit",
+  "jobs": {
+    "cross_attn_t5_sports_train": {
+      "name": "cross_attn_t5_sports_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_t5_sports.json",
+        "data=sports",
+        "strategy=cross_attn_t5",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2"
+      ],
+      "gpus": 2,
+      "deps": [],
+      "distributed": true,
+      "phase": "cross_attn_train",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995512",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:33:57.324014+00:00"
+    },
+    "cross_attn_t5_sports_eval_rec": {
+      "name": "cross_attn_t5_sports_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_t5_sports.json",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=cross_attn_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "cross_attn_t5_sports_train"
+      ],
+      "distributed": false,
+      "phase": "cross_attn_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995513",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:33:59.380099+00:00"
+    },
+    "cross_attn_t5_sports_eval_lang": {
+      "name": "cross_attn_t5_sports_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_t5_sports.json",
+        "--analysis-dir",
+        "results/cross_attn/weight_analysis",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=cross_attn_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "cross_attn_t5_sports_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "cross_attn_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995514",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:01.804121+00:00"
+    },
+    "cross_attn_llama_beauty_train": {
+      "name": "cross_attn_llama_beauty_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_llama_beauty.json",
+        "data=beauty",
+        "strategy=cross_attn_llama",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2"
+      ],
+      "gpus": 2,
+      "deps": [],
+      "distributed": true,
+      "phase": "cross_attn_train",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995515",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:03.860595+00:00"
+    },
+    "cross_attn_llama_beauty_eval_rec": {
+      "name": "cross_attn_llama_beauty_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_llama_beauty.json",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=cross_attn_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "cross_attn_llama_beauty_train"
+      ],
+      "distributed": false,
+      "phase": "cross_attn_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995516",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:05.920784+00:00"
+    },
+    "cross_attn_llama_beauty_eval_lang": {
+      "name": "cross_attn_llama_beauty_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_llama_beauty.json",
+        "--analysis-dir",
+        "results/cross_attn/weight_analysis",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=cross_attn_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "cross_attn_llama_beauty_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "cross_attn_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995517",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:07.978359+00:00"
+    },
+    "cross_attn_llama_sports_train": {
+      "name": "cross_attn_llama_sports_train",
+      "script": "04_run_strategy.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_llama_sports.json",
+        "data=sports",
+        "strategy=cross_attn_llama",
+        "training.max_steps=2500",
+        "training.eval_every_steps=500",
+        "training.eval_first_step=50",
+        "training.eval_sample_ratio=0.5",
+        "training.early_stopping.enabled=true",
+        "training.early_stopping.patience=2"
+      ],
+      "gpus": 2,
+      "deps": [],
+      "distributed": true,
+      "phase": "cross_attn_train",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995518",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:10.034859+00:00"
+    },
+    "cross_attn_llama_sports_eval_rec": {
+      "name": "cross_attn_llama_sports_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_llama_sports.json",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=cross_attn_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "cross_attn_llama_sports_train"
+      ],
+      "distributed": false,
+      "phase": "cross_attn_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995519",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:12.090851+00:00"
+    },
+    "cross_attn_llama_sports_eval_lang": {
+      "name": "cross_attn_llama_sports_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_llama_sports.json",
+        "--analysis-dir",
+        "results/cross_attn/weight_analysis",
+        "--datasets",
+        "sports",
+        "--sample-ratio",
+        "0.5",
+        "data=sports",
+        "strategy=cross_attn_llama"
+      ],
+      "gpus": 1,
+      "deps": [
+        "cross_attn_llama_sports_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "cross_attn_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995520",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:14.239076+00:00"
+    },
+    "cross_attn_t5_beauty_eval_rec": {
+      "name": "cross_attn_t5_beauty_eval_rec",
+      "script": "05_eval_rec_metrics.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_t5_beauty.json",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=cross_attn_t5",
+        "--checkpoint-path",
+        "checkpoints/cross_attn_t5/beauty/best"
+      ],
+      "gpus": 1,
+      "deps": [],
+      "distributed": false,
+      "phase": "cross_attn_eval_rec",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995521",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:16.295926+00:00"
+    },
+    "cross_attn_t5_beauty_eval_lang": {
+      "name": "cross_attn_t5_beauty_eval_lang",
+      "script": "05_eval_language.py",
+      "args": [
+        "--result-path",
+        "results/cross_attn/structured/cross_attn_t5_beauty.json",
+        "--analysis-dir",
+        "results/cross_attn/weight_analysis",
+        "--datasets",
+        "beauty",
+        "--sample-ratio",
+        "0.5",
+        "data=beauty",
+        "strategy=cross_attn_t5"
+      ],
+      "gpus": 1,
+      "deps": [
+        "cross_attn_t5_beauty_eval_rec"
+      ],
+      "distributed": false,
+      "phase": "cross_attn_eval_lang",
+      "dependency_condition": "afterok",
+      "time_override": "09:00:00",
+      "slurm_job_id": "2995522",
+      "status": "SUBMITTED",
+      "submitted_at": "2026-04-22T20:34:18.350200+00:00"
+    }
+  }
+}

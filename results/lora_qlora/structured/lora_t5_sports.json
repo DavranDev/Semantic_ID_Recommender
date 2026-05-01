@@ -1,0 +1,78 @@
+{
+  "experiment_name": "lora_t5_sports",
+  "checkpoint_group": "lora_t5_r64",
+  "strategy": "lora",
+  "strategy_name": "lora_t5",
+  "backbone": "flan-t5-xl",
+  "backbone_model_id": "models/flan-t5-xl",
+  "datasets": {
+    "sports": {
+      "status": "completed",
+      "hr_5": 0.0033717336330429896,
+      "ndcg_5": 0.002552774747381478,
+      "hr_10": 0.005619556055071649,
+      "ndcg_10": 0.0032776321365674235,
+      "validation_metrics": {
+        "hr_5": 0.0033717336330429896,
+        "ndcg_5": 0.002552774747381478,
+        "hr_10": 0.005619556055071649,
+        "ndcg_10": 0.0032776321365674235
+      },
+      "train_time_sec": 31372.454099567607,
+      "peak_vram_gb": 10.978461184,
+      "optimizer_steps": 1650,
+      "epochs_completed": 2,
+      "train_samples": 189543,
+      "val_samples": 35598,
+      "trainable_params": 277233664,
+      "total_params": 3063232512,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/lora_t5_r64/sports/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/lora_t5_r64/sports/last"
+    }
+  },
+  "status": "completed",
+  "lora_rank": 64,
+  "recommendation_eval": {},
+  "split_evaluations": {
+    "test": {
+      "sports": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/lora_t5_r64/sports/best",
+        "split": "test",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 3559,
+        "sample_ratio": 0.1,
+        "evaluated_at": "2026-04-29T00:01:28.425103+00:00",
+        "hr_5": 0.0008429334082607474,
+        "ndcg_5": 0.0003946713593820008,
+        "hr_10": 0.00224782242202866,
+        "ndcg_10": 0.0008445178068139942
+      }
+    }
+  },
+  "language_retention": {
+    "sports": {
+      "perplexity": null,
+      "base_perplexity": 1.1698495055087264,
+      "base_perplexity_overflow": false,
+      "perplexity_delta_pct": null,
+      "mmlu_accuracy": 0.2548283549933252,
+      "base_mmlu_accuracy": 0.2548283549933252,
+      "mmlu_delta_pct": 0.0,
+      "perplexity_overflow": true,
+      "avg_nll": 3429.8288933421154,
+      "num_tokens": 142718.0,
+      "num_samples": 1230.0,
+      "mmlu/mmlu_abstract_algebra": 0.3,
+      "mmlu/mmlu_anatomy": 0.27941176470588236,
+      "mmlu/mmlu_college_chemistry": 0.24,
+      "mmlu/mmlu_marketing": 0.27350427350427353,
+      "mmlu/mmlu_professional_law": 0.2151238591916558,
+      "mmlu/mmlu_world_religions": 0.22093023255813954,
+      "effective_rank": 41.0,
+      "num_analyzed_matrices": 360.0,
+      "weight_analysis_path": "results/lora_qlora/weight_analysis/lora_t5_sports_sports.json",
+      "svd_plot_path": "results/lora_qlora/weight_analysis/lora_t5_sports_sports.pdf"
+    }
+  }
+}

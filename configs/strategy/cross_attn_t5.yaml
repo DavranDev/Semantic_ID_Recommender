@@ -1,0 +1,24 @@
+name: cross_attn_t5
+type: cross_attention
+
+backbone:
+  name: flan-t5-xl
+  model_id: models/flan-t5-xl
+  hidden_dim: 2048
+
+# Freeze entire LLM, train cross-attention module only
+freeze_backbone: true
+
+cross_attention:
+  num_layers: 4
+  num_heads: 8
+  adapter_dim: 512    # internal working dim (NOT backbone dim — keeps adapter ~27M params)
+  dropout: 0.1
+  sid_embed_dim: 256  # SID embedding dimension
+
+training:
+  lr: 3e-4
+  epochs: 3
+  batch_size: 8
+  grad_accum: 16
+  bf16: true

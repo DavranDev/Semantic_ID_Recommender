@@ -1,0 +1,56 @@
+{
+  "experiment_name": "cross_attn_t5_beauty",
+  "checkpoint_group": "cross_attn_t5",
+  "strategy": "cross_attention",
+  "strategy_name": "cross_attn_t5",
+  "backbone": "flan-t5-xl",
+  "backbone_model_id": "models/flan-t5-xl",
+  "datasets": {
+    "beauty": {
+      "status": "completed",
+      "best_checkpoint": "checkpoints/cross_attn_t5/beauty/best",
+      "hr_5": 0.0035774975404704408,
+      "ndcg_5": 0.0017889102451499263,
+      "hr_10": 0.010643055182899562,
+      "ndcg_10": 0.0040801835472326
+    }
+  },
+  "recommendation_eval": {
+    "beauty": {
+      "checkpoint_path": "checkpoints/cross_attn_t5/beauty/best",
+      "beam_size": 20,
+      "constrained": true,
+      "max_examples": 11181,
+      "sample_ratio": 0.5,
+      "evaluated_at": "2026-04-22T21:04:02.590780+00:00",
+      "hr_5": 0.0035774975404704408,
+      "ndcg_5": 0.0017889102451499263,
+      "hr_10": 0.010643055182899562,
+      "ndcg_10": 0.0040801835472326
+    }
+  },
+  "status": "completed",
+  "language_retention": {
+    "beauty": {
+      "perplexity": 1.1698666099217774,
+      "base_perplexity": 1.1698666099217774,
+      "perplexity_delta_pct": 0.0,
+      "mmlu_accuracy": 0.2548283549933252,
+      "base_mmlu_accuracy": 0.2548283549933252,
+      "mmlu_delta_pct": 0.0,
+      "avg_nll": 0.15688973369632334,
+      "num_tokens": 142718.0,
+      "num_samples": 1230.0,
+      "mmlu/mmlu_abstract_algebra": 0.3,
+      "mmlu/mmlu_anatomy": 0.27941176470588236,
+      "mmlu/mmlu_college_chemistry": 0.24,
+      "mmlu/mmlu_marketing": 0.27350427350427353,
+      "mmlu/mmlu_professional_law": 0.2151238591916558,
+      "mmlu/mmlu_world_religions": 0.22093023255813954,
+      "effective_rank": 23398.0,
+      "num_analyzed_matrices": 360.0,
+      "weight_analysis_path": "results/cross_attn/weight_analysis/cross_attn_t5_beauty_beauty.json",
+      "svd_plot_path": "results/cross_attn/weight_analysis/cross_attn_t5_beauty_beauty.pdf"
+    }
+  }
+}

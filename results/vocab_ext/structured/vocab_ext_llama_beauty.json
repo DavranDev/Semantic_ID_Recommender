@@ -1,0 +1,52 @@
+{
+  "experiment_name": "vocab_ext_llama_beauty",
+  "checkpoint_group": "vocab_ext_llama",
+  "strategy": "vocab_extension",
+  "strategy_name": "vocab_ext_llama",
+  "backbone": "qwen2.5-7b",
+  "backbone_model_id": "models/Qwen2.5-7B",
+  "datasets": {
+    "beauty": {
+      "status": "completed",
+      "hr_5": 0.004919499105545617,
+      "ndcg_5": 0.002810515448988561,
+      "hr_10": 0.011627906976744186,
+      "ndcg_10": 0.005005336651967559,
+      "validation_metrics": {
+        "hr_5": 0.004919499105545617,
+        "ndcg_5": 0.002810515448988561,
+        "hr_10": 0.011627906976744186,
+        "ndcg_10": 0.005005336651967559
+      },
+      "train_time_sec": 28843.772738000378,
+      "peak_vram_gb": 32.181250048,
+      "optimizer_steps": 1050,
+      "epochs_completed": 2,
+      "train_samples": 131413,
+      "val_samples": 22363,
+      "trainable_params": 1094474752,
+      "total_params": 4357452288,
+      "best_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_llama/beauty/best",
+      "last_checkpoint": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_llama/beauty/last"
+    }
+  },
+  "status": "completed",
+  "recommendation_eval": {},
+  "split_evaluations": {
+    "test": {
+      "beauty": {
+        "checkpoint_path": "/scratch/user/davrandamkhan/Semantic_ID_Recommender/checkpoints/vocab_ext_llama/beauty/best",
+        "split": "test",
+        "beam_size": 20,
+        "constrained": true,
+        "max_examples": 2236,
+        "sample_ratio": 0.1,
+        "evaluated_at": "2026-04-29T01:14:07.769792+00:00",
+        "hr_5": 0.0035778175313059034,
+        "ndcg_5": 0.0017791090281804828,
+        "hr_10": 0.009391771019677997,
+        "ndcg_10": 0.0036622473115813037
+      }
+    }
+  }
+}

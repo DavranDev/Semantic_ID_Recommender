@@ -1,0 +1,16 @@
+name: rec_metrics
+
+# Recommendation evaluation (leave-one-out)
+metrics:
+  - ndcg@5
+  - ndcg@10
+  - hr@5
+  - hr@10
+
+# Constrained beam search with prefix trie
+beam_search:
+  beam_size: 20
+  constrained: true  # only allow valid SID sequences
+
+# Evaluation frequency
+eval_every_steps: 500

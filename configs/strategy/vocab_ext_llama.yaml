@@ -1,0 +1,36 @@
+name: vocab_ext_llama
+type: vocab_extension
+
+backbone:
+  name: qwen2.5-7b
+  model_id: models/Qwen2.5-7B
+  hidden_dim: 3584
+
+# Freeze original params in 4-bit, train new embeddings + projection
+freeze_backbone: true
+num_sid_tokens: 1024  # 4 codebooks x 256 entries
+
+quantization:
+  enabled: true
+  bits: 4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
+
+text_mixing:
+  # Disabled by default for Grace runs because the cluster environment is
+  # offline. Re-enable only after staging a local text corpus on disk.
+  enabled: false
+  ratio: 0.2
+  dataset: allenai/c4
+  subset: en
+  max_length: 512
+
+training:
+  lr: 1e-3          # Higher LR needed: only 1024 new SID rows are trainable
+  epochs: 5
+  batch_size: 4
+  grad_accum: 32
+  bf16: true
+  gradient_checkpointing: true
+  warmup_steps: 200

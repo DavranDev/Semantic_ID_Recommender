@@ -1,0 +1,47 @@
+name: default
+
+# Architecture
+input_dim: 64        # native SASRec hidden dim (was 768; rank-64 lift caused codebook collapse)
+encoder_dims: [128, 64, 32]
+decoder_dims: [64, 128, 64]
+num_codebooks: 4
+codebook_size: 256   # entries per codebook
+latent_dim: 32
+
+# Training
+iterations: 100000
+batch_size: 640
+lr: 0.001
+weight_decay: 0.0001
+commitment_weight: 0.25
+kmeans_init: true
+log_every: 1000
+val_every: 10000
+min_steps: 20000
+collapse_abort_patience: 3
+
+# SASRec (for embedding extraction)
+sasrec:
+  hidden_dim: 64           # original Kang & McAuley value; 768 caused overfit-to-noise
+  export_dim: 64           # save native dim (was 768; random projection added no info)
+  num_layers: 2
+  num_heads: 1             # head_dim = hidden_dim / num_heads = 64
+  dropout: 0.5             # original paper value; helps with sparse short sequences
+  max_seq_len: 50
+  epochs: 300
+  min_epochs: 50
+  validate_every_epochs: 1
+  early_stop_patience: 20
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  loss: "softmax_ce"       # alternatives: "bpr"
+  abort_recall_threshold: 0.02   # 5x random baseline; refuse to write garbage embeddings
+
+# Validation thresholds
+validation:
+  min_codebook_utilization: 0.50
+  min_sid_uniqueness: 0.95
+  abort_utilization_below: 0.05
+  abort_uniqueness_below: 0.05

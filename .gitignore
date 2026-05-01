@@ -1,0 +1,74 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+ENV/
+
+# LaTeX/report build byproducts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+# Local secrets and machine-specific settings
+.env
+.env.*
+!.env.example
+*.local
+
+# Experiment outputs that should not live in Git
+/outputs/
+/wandb/
+/logs/
+tea_debug.log
+submitting
+
+# Large datasets and generated preprocessing artifacts
+/data/
+
+# Downloaded model weights and Hugging Face caches
+/models/
+/hf_staging/
+
+# Runtime checkpoints and adapter/model weights
+/checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# SLURM/runtime artifacts
+*.out
+*.err
+slurm-*.out
+results/**/slurm_logs/
+results/**/slurm_scripts/
+
+# Generated aggregate artifacts; keep compact JSON summaries in results/
+results/**/plots/
+results/**/tables/
+results/**/summary.csv
+results/**/weight_analysis/*.pdf
+results/**/manifest.before_*.json
+results/**/*.backup
+results/**/*.tmp
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
